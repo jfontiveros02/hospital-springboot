@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Pacientes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #27ae60; color: white; }
+        a, button { margin: 2px; padding: 5px 10px; text-decoration: none; }
+        .btn-danger { background: #e74c3c; color: white; border: none; cursor: pointer; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        form.inline { display: inline; }
+    </style>
+</head>
+<body>
+    <h1>Pacientes</h1>
+
+    <!-- Filtros -->
+    <form method="get" action="/web/pacientes">
+        <input type="text" name="nombre" placeholder="Filtrar por nombre"
+               th:value="${filtroNombre}" />
+        <input type="text" name="diagnostico" placeholder="Filtrar por diagnóstico"
+               th:value="${filtroDiagnostico}" />
+        <button type="submit">Buscar</button>
+        <a href="/web/pacientes">Ver todos</a>
+    </form>
+
+    <br>
+    <a href="/web/pacientes/nueva" class="btn-success">+ Nuevo Paciente</a>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Diagnóstico</th>
+                <th>Fecha Nacimiento</th>
+                <th>Fecha Ingreso</th>
+                <th>Médico</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="paciente : ${pacientes}">
+                <td th:text="${paciente.id}"></td>
+                <td th:text="${paciente.nombre}"></td>
+                <td th:text="${paciente.diagnostico}"></td>
+                <td th:text="${paciente.fechaNacimiento}"></td>
+                <td th:text="${paciente.fechaIngreso}"></td>
+                <td th:text="${paciente.medico != null ? paciente.medico.nombre : '-'}"></td>
+                <td>
+                    <a th:href="@{/web/pacientes/{id}(id=${paciente.id})}" class="btn-primary">Ver</a>
+                    <a th:href="@{/web/pacientes/editar/{id}(id=${paciente.id})}" class="btn-primary">Editar</a>
+                    <form class="inline" th:action="@{/web/pacientes/borrar/{id}(id=${paciente.id})}" method="post">
+                        <button type="submit" class="btn-danger"
+                                onclick="return confirm('¿Borrar este paciente?')">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Médico</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 10px; }
+        input, select { padding: 6px; width: 300px; }
+        button { margin-top: 15px; padding: 8px 20px; background: #2ecc71; color: white; border: none; cursor: pointer; }
+        a { color: #3498db; }
+    </style>
+</head>
+<body>
+    <h1>Nuevo Médico</h1>
+
+    <form method="post" action="/web/medicos/nueva">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required />
+
+        <label>Especialidad:</label>
+        <input type="text" name="especialidad" required />
+
+        <label>Colegiado:</label>
+        <input type="text" name="colegiado" required />
+
+        <label>Turno:</label>
+        <select name="turno">
+            <option value="MAÑANA">Mañana</option>
+            <option value="TARDE">Tarde</option>
+            <option value="NOCHE">Noche</option>
+        </select>
+
+        <br>
+        <button type="submit">Guardar</button>
+        <a href="/web/medicos">Cancelar</a>
+    </form>
+</body>
+</html>

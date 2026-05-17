@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Paciente</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .info { background: #f0f4f8; padding: 15px; border-radius: 5px; }
+        a { color: #3498db; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Detalle del Paciente</h1>
+
+    <div class="info">
+        <p><strong>Nombre:</strong> <span th:text="${paciente.nombre}"></span></p>
+        <p><strong>Fecha de Nacimiento:</strong> <span th:text="${paciente.fechaNacimiento}"></span></p>
+        <p><strong>Diagnóstico:</strong> <span th:text="${paciente.diagnostico}"></span></p>
+        <p><strong>Fecha de Ingreso:</strong> <span th:text="${paciente.fechaIngreso}"></span></p>
+        <p><strong>Médico asignado:</strong>
+            <span th:text="${paciente.medico != null ? paciente.medico.nombre : 'Sin asignar'}"></span>
+        </p>
+    </div>
+
+    <br>
+    <a th:href="@{/web/pacientes/editar/{id}(id=${paciente.id})}">Editar</a>
+    <a href="/web/pacientes">← Volver a la lista</a>
+</body>
+</html>

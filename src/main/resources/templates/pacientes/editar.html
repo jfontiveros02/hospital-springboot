@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Paciente</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 10px; }
+        input, select { padding: 6px; width: 300px; }
+        button { margin-top: 15px; padding: 8px 20px; background: #3498db; color: white; border: none; cursor: pointer; }
+        a { color: #3498db; }
+    </style>
+</head>
+<body>
+    <h1>Editar Paciente</h1>
+
+    <form method="post" th:action="@{/web/pacientes/editar/{id}(id=${paciente.id})}">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" th:value="${paciente.nombre}" required />
+
+        <label>Fecha de Nacimiento:</label>
+        <input type="date" name="fechaNacimiento" th:value="${paciente.fechaNacimiento}" required />
+
+        <label>Diagnóstico:</label>
+        <input type="text" name="diagnostico" th:value="${paciente.diagnostico}" required />
+
+        <label>Fecha de Ingreso:</label>
+        <input type="date" name="fechaIngreso" th:value="${paciente.fechaIngreso}" required />
+
+        <label>Médico asignado:</label>
+        <select name="medicoId" required>
+            <option th:each="medico : ${medicos}"
+                    th:value="${medico.id}"
+                    th:text="${medico.nombre + ' (' + medico.especialidad + ')'}"
+                    th:selected="${paciente.medico != null && paciente.medico.id == medico.id}">
+            </option>
+        </select>
+
+        <br>
+        <button type="submit">Guardar cambios</button>
+        <a href="/web/pacientes">Cancelar</a>
+    </form>
+</body>
+</html>

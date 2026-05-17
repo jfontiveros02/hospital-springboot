@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Médico</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #4a90d9; color: white; }
+        .info { background: #f0f4f8; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        a { color: #3498db; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Detalle del Médico</h1>
+
+    <div class="info">
+        <p><strong>Nombre:</strong> <span th:text="${medico.nombre}"></span></p>
+        <p><strong>Especialidad:</strong> <span th:text="${medico.especialidad}"></span></p>
+        <p><strong>Colegiado:</strong> <span th:text="${medico.colegiado}"></span></p>
+        <p><strong>Turno:</strong> <span th:text="${medico.turno}"></span></p>
+    </div>
+
+    <h2>Pacientes asignados</h2>
+
+    <div th:if="${#lists.isEmpty(pacientes)}">
+        <p>Este médico no tiene pacientes asignados.</p>
+    </div>
+
+    <table th:unless="${#lists.isEmpty(pacientes)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Diagnóstico</th>
+                <th>Fecha Ingreso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="paciente : ${pacientes}">
+                <td th:text="${paciente.id}"></td>
+                <td th:text="${paciente.nombre}"></td>
+                <td th:text="${paciente.diagnostico}"></td>
+                <td th:text="${paciente.fechaIngreso}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/web/medicos">← Volver a la lista</a>
+</body>
+</html>

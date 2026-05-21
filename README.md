@@ -53,4 +53,6 @@ La app arranca en `http://localhost:8080`
 
 ## Interfaz Web
 - `http://localhost:8080/web/medicos`
+## Datos de prueba
+docker exec -i hospital_mysql mysql -uuser -puser hospital_db < init_data.sql 
 - `http://localhost:8080/web/pacientes`
